@@ -47,7 +47,8 @@ class _ChartView extends StatelessWidget {
       backgroundColor: AppColors.background,
       body: Column(
         children: [
-          AppHeader(subtitle: title),
+          if (provider.state != LoadState.loaded)
+            AppHeader(subtitle: title, showBack: true),
           Expanded(
             child: switch (provider.state) {
               LoadState.loading || LoadState.idle => Center(
@@ -73,7 +74,7 @@ class _ChartView extends StatelessWidget {
                     ],
                   ),
                 ),
-              LoadState.loaded => _ChartBody(data: provider.data!),
+              LoadState.loaded => _ChartBody(data: provider.data!, title: title),
             },
           ),
         ],
@@ -84,8 +85,9 @@ class _ChartView extends StatelessWidget {
 
 class _ChartBody extends StatelessWidget {
   final LocationChartData data;
+  final String title;
 
-  const _ChartBody({required this.data});
+  const _ChartBody({required this.data, required this.title});
 
   @override
   Widget build(BuildContext context) {
@@ -96,8 +98,9 @@ class _ChartBody extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          AppHeader(subtitle: title, showBack: true),
           Padding(
-            padding: const EdgeInsets.fromLTRB(12, 10, 12, 0),
+            padding: const EdgeInsets.fromLTRB(16, 10, 16, 0),
             child: Text(
               '${strings.latitude}: ${loc.latitude.toStringAsFixed(4)}  '
               '${strings.longitude}: ${loc.longitude.toStringAsFixed(4)}',
@@ -105,49 +108,80 @@ class _ChartBody extends StatelessWidget {
             ),
           ),
           const DayColorLegend(),
-          _sectionHeading(context, strings.waveData48),
-          WaveChart(
-            timestamps: data.buoy.map((e) => e.dateTime).toList(),
-            heights: data.buoy.map((e) => e.waveHeight).toList(),
-            periods: data.buoy.map((e) => e.wavePeriod).toList(),
+          _chartSection(
+            context,
+            strings.waveData48,
+            WaveChart(
+              timestamps: data.buoy.map((e) => e.dateTime).toList(),
+              heights: data.buoy.map((e) => e.waveHeight).toList(),
+              periods: data.buoy.map((e) => e.wavePeriod).toList(),
+              directions: data.buoy.map((e) => e.waveDirection).toList(),
+            ),
           ),
-          _sectionHeading(context, strings.windData48),
-          WindChart(
-            timestamps: data.buoy.map((e) => e.dateTime).toList(),
-            values: data.buoy.map((e) => e.windSpeedKnots).toList(),
+          _chartSection(
+            context,
+            strings.windData48,
+            WindChart(
+              timestamps: data.buoy.map((e) => e.dateTime).toList(),
+              values: data.buoy.map((e) => e.windSpeedKnots).toList(),
+              directions: data.buoy.map((e) => e.windDirection).toList(),
+            ),
           ),
-          _sectionHeading(context, strings.tideData),
-          TideChart(
-            timestamps: data.tide.map((e) => e.time).toList(),
-            heights: data.tide.map((e) => e.height).toList(),
+          _chartSection(
+            context,
+            strings.tideData,
+            TideChart(
+              timestamps: data.tide.map((e) => e.time).toList(),
+              heights: data.tide.map((e) => e.height).toList(),
+            ),
           ),
-          _sectionHeading(context, strings.waveForecast),
-          WaveChart(
-            timestamps: data.forecast.map((e) => e.dateTime).toList(),
-            heights: data.forecast.map((e) => e.waveHeight).toList(),
-            periods: data.forecast.map((e) => e.wavePeriod).toList(),
+          _chartSection(
+            context,
+            strings.waveForecast,
+            WaveChart(
+              timestamps: data.forecast.map((e) => e.dateTime).toList(),
+              heights: data.forecast.map((e) => e.waveHeight).toList(),
+              periods: data.forecast.map((e) => e.wavePeriod).toList(),
+              directions: data.forecast.map((e) => e.waveDirection).toList(),
+            ),
           ),
-          _sectionHeading(context, strings.windForecast),
-          WindChart(
-            timestamps: data.forecast.map((e) => e.dateTime).toList(),
-            values: data.forecast.map((e) => e.windSpeed).toList(),
+          _chartSection(
+            context,
+            strings.windForecast,
+            WindChart(
+              timestamps: data.forecast.map((e) => e.dateTime).toList(),
+              values: data.forecast.map((e) => e.windSpeed).toList(),
+              directions: data.forecast.map((e) => e.windDirection).toList(),
+            ),
           ),
-          const SizedBox(height: 24),
+          const SizedBox(height: 32),
         ],
       ),
     );
   }
 
-  Widget _sectionHeading(BuildContext context, String title) {
+  Widget _chartSection(BuildContext context, String heading, Widget chart) {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(12, 16, 12, 4),
-      child: Text(
-        title,
-        style: const TextStyle(
-          fontSize: 15,
-          fontWeight: FontWeight.bold,
-          color: AppColors.primary,
-        ),
+      padding: const EdgeInsets.fromLTRB(0, 24, 0, 0),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+            child: Text(
+              heading,
+              style: const TextStyle(
+                fontSize: 15,
+                fontWeight: FontWeight.bold,
+                color: AppColors.primary,
+              ),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+            child: chart,
+          ),
+        ],
       ),
     );
   }

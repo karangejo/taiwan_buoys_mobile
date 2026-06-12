@@ -23,20 +23,21 @@ class DayColorLegend extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 6),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceAround,
+          Wrap(
+            spacing: 10,
             children: List.generate(7, (i) {
               return Column(
+                mainAxisSize: MainAxisSize.min,
                 children: [
                   Container(
-                    width: 32,
-                    height: 14,
+                    width: 24,
+                    height: 12,
                     decoration: BoxDecoration(
                       color: AppColors.dayColors[i],
                       borderRadius: BorderRadius.circular(2),
                     ),
                   ),
-                  const SizedBox(height: 3),
+                  const SizedBox(height: 2),
                   Text(
                     strings.dayNames[i],
                     style: const TextStyle(fontSize: 9),

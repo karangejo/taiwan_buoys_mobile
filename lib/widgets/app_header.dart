@@ -5,8 +5,9 @@ import '../providers/locale_provider.dart';
 
 class AppHeader extends StatelessWidget {
   final String? subtitle;
+  final bool showBack;
 
-  const AppHeader({super.key, this.subtitle});
+  const AppHeader({super.key, this.subtitle, this.showBack = false});
 
   @override
   Widget build(BuildContext context) {
@@ -33,8 +34,16 @@ class AppHeader extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 8.0),
               child: Row(
-                mainAxisAlignment: MainAxisAlignment.end,
                 children: [
+                  if (showBack)
+                    IconButton(
+                      icon: const Icon(Icons.arrow_back,
+                          color: Colors.white, size: 22),
+                      padding: EdgeInsets.zero,
+                      constraints: const BoxConstraints(),
+                      onPressed: () => Navigator.of(context).pop(),
+                    ),
+                  const Spacer(),
                   _LocaleButton(
                     label: 'English',
                     value: 'en',
@@ -65,11 +74,9 @@ class AppHeader extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 8),
-            Image.asset(
-              'assets/images/wave-blue.png',
-              width: double.infinity,
-              height: 36,
-              fit: BoxFit.cover,
+            Container(
+              height: 3,
+              color: AppColors.headerBlueBot,
             ),
           ],
         ),
