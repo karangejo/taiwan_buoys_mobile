@@ -1,0 +1,103 @@
+{
+  "location": {
+    "name": "taitung",
+    "chinese_name": "台東",
+    "latitude": 22.7222,
+    "longitude": 121.1442
+  },
+  "buoy": [
+    {
+      "date_time": "2026-06-10T07:30:00.000000Z",
+      "wave_height": "-",
+      "wave_direction": null,
+      "wave_period": null,
+      "wind_speed_knots": null,
+      "wind_direction": null,
+      "max_wind_knots": null,
+      "water_temp_celcius": null,
+      "air_temp_celcius": null,
+      "pressure": null,
+      "tidal_height": null,
+      "current_direction": null,
+      "current_speed": null
+    },
+    {
+      "date_time": "2026-06-10T08:00:00.000000Z",
+      "wave_height": "1.2",
+      "wave_direction": "NE",
+      "wave_period": "8",
+      "wind_speed_knots": 6.80,
+      "wind_direction": "E",
+      "max_wind_knots": 8.17,
+      "water_temp_celcius": "25.0",
+      "air_temp_celcius": "24.0",
+      "pressure": "1013.2",
+      "tidal_height": "1.0",
+      "current_direction": "S",
+      "current_speed": "0.7"
+    },
+    {
+      "date_time": "2026-06-10T08:30:00.000000Z",
+      "wave_height": "1.5",
+      "wave_direction": "NE",
+      "wave_period": "9",
+      "wind_speed_knots": 7.50,
+      "wind_direction": "NE",
+      "max_wind_knots": 9.00,
+      "water_temp_celcius": "25.1",
+      "air_temp_celcius": "24.2",
+      "pressure": "1013.0",
+      "tidal_height": "1.1",
+      "current_direction": "S",
+      "current_speed": "0.8"
+    }
+  ],
+  "tide": [
+    {
+      "time": "2026-06-10T02:15:00.000000Z",
+      "height": "45",
+      "type": "Low Tide"
+    },
+    {
+      "time": "2026-06-10T08:45:00.000000Z",
+      "height": "145",
+      "type": "High Tide"
+    },
+    {
+      "time": "2026-06-10T14:30:00.000000Z",
+      "height": "38",
+      "type": "Low Tide"
+    },
+    {
+      "time": "2026-06-10T21:00:00.000000Z",
+      "height": "138",
+      "type": "High Tide"
+    }
+  ],
+  "forecast": [
+    {
+      "date_time": "2026-06-10T06:00:00.000000Z",
+      "wave_height": "1.5",
+      "wave_direction": "SW",
+      "wave_period": "9",
+      "wind_speed": "12",
+      "wind_direction": "NW"
+    },
+    {
+      "date_time": "2026-06-10T09:00:00.000000Z",
+      "wave_height": "1.8",
+      "wave_direction": "SW",
+      "wave_period": "10",
+      "wind_speed": "14",
+      "wind_direction": "NW"
+    },
+    {
+      "date_time": "2026-06-10T12:00:00.000000Z",
+      "wave_height": "2.0",
+      "wave_direction": "W",
+      "wave_period": "11",
+      "wind_speed": "16",
+      "wind_direction": "W"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+[
+  {"name": "taitung",    "chinese_name": "台東",  "latitude": 22.7222, "longitude": 121.1442},
+  {"name": "chengong",   "chinese_name": "成功",  "latitude": 23.0972, "longitude": 121.3799},
+  {"name": "hualien",    "chinese_name": "花蓮",  "latitude": 24.0311, "longitude": 121.6325},
+  {"name": "lanyu",      "chinese_name": "蘭嶼",  "latitude": 22.0753, "longitude": 121.5828},
+  {"name": "guishandao", "chinese_name": "龜山島","latitude": 24.8469, "longitude": 121.9256},
+  {"name": "mituo",      "chinese_name": "美濃",  "latitude": 22.7653, "longitude": 120.165},
+  {"name": "suao",       "chinese_name": "蘇澳",  "latitude": 24.6256, "longitude": 121.8761},
+  {"name": "penghu",     "chinese_name": "澎湖",  "latitude": 23.7283, "longitude": 119.5519},
+  {"name": "matsu",      "chinese_name": "馬祖",  "latitude": 26.3525, "longitude": 120.5153},
+  {"name": "kinmen",     "chinese_name": "金門",  "latitude": 24.3797, "longitude": 118.4153},
+  {"name": "erluanbi",   "chinese_name": "鵝鑾鼻","latitude": 21.9183, "longitude": 120.8158},
+  {"name": "qigu",       "chinese_name": "七股",  "latitude": 23.1667, "longitude": 120.05},
+  {"name": "xinchu",     "chinese_name": "新竹",  "latitude": 24.8389, "longitude": 120.9239},
+  {"name": "longdong",   "chinese_name": "龍洞",  "latitude": 25.1006, "longitude": 121.9239},
+  {"name": "fuguijiao",  "chinese_name": "富貴角","latitude": 25.2972, "longitude": 121.5381},
+  {"name": "zhuwei",     "chinese_name": "竹圍",  "latitude": 25.1644, "longitude": 121.4167}
+]
